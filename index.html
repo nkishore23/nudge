@@ -21,549 +21,776 @@
         :root {
             font-family: 'Inter', sans-serif;
         }
+
+        @media (min-width: 769px) {
+            .usecase-slider .slick-list {
+                overflow: visible;
+            }
+        }
     </style>
 </head>
 
-<body class="">
-
-    <header class="fixed w-full px-8 py-6 max-w-7xl mx-auto z-10">
-        <div class="p-4 flex justify-between items-center bg-[#f4f3ec80] rounded-full md:max-w-4xl mx-auto">
-            <a href="#" class="text-2xl font-bold">
-                <img src="assets/images/logo.svg" alt="Nudge logo" class="h-8">
-            </a>
-            <nav class="space-x-8 hidden md:block text-sm">
-                <a href="#" class="hover:text-black/70 rounded-full">Use Cases</a>
-                <a href="#" class="hover:text-black/70 rounded-full">Platform</a>
-                <a href="#" class="hover:text-black/70 rounded-full">Partners</a>
-                <a href="#" class="hover:bg-black hover:text-white leading-none p-3 rounded-full">Contact</a>
-            </nav>
-        </div>
-    </header>
-
-    <main class="main-content bg-[#fbfcfc]">
-        <section class="text-center pt-24 pb-20 px-6 bg-gradient-to-b from-[#dcd9c9] to-[#dddacb]/0">
-            <h2 class="text-5xl md:text-6xl font-semibold mb-6 mt-10">
-                Change begins with Nudge
-            </h2>
-            <p class="text-lg text-[#6f6c5b] max-w-2xl mx-auto mb-8">
-                Increase patient adherence and improve outcomes with behavior-based Nudges.
-            </p>
-            <a href="#" class="bg-black text-white px-6 py-3 rounded-full">
-                Get in touch
-            </a>
-        </section>
-
-        <section class="w-full">
-            <video autoplay muted loop class="w-full h-auto">
-                <source src="assets/videos/final.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-        </section>
-
-        <section class="py-20 text-center">
-            <h3 class="text-3xl font-semibold mb-4">
-                Behavior change, done differently.
-            </h3>
-            <p class="text-[#6f6c5b]">
-                Grounded in behavioral science. Built to create lasting change.
-            </p>
-
-            <div class="py-20 px-6 max-w-6xl mx-auto grid md:grid-cols-3 gap-12">
-                <div>
-                    <svg class="icon w-10 h-10 mx-auto mb-4">
-                        <use xlink:href="#chat"></use>
-                    </svg>
-                    <h4 class="text-xl font-semibold mb-3">Personalized Nudges</h4>
-                    <p class="text-[#6f6c5b]">
-                        Personalized micro-interactions based on behavior, timing, and context.
-                    </p>
-                </div>
-                <div>
-                    <svg class="icon w-10 h-10 mx-auto mb-4">
-                        <use xlink:href="#graph"></use>
-                    </svg>
-                    <h4 class="text-xl font-semibold mb-3">Adaptive support at scale</h4>
-                    <p class="text-[#6f6c5b]">
-                        Automated journeys that adjust using clinical logic and pathways.
-                    </p>
-                </div>
-                <div>
-                    <svg class="icon w-10 h-10 mx-auto mb-4">
-                        <use xlink:href="#chart"></use>
-                    </svg>
-                    <h4 class="text-xl font-semibold mb-3">Insights that drive care forward</h4>
-                    <p class="text-[#6f6c5b]">
-                        Track engagement and identify early intervention signals.
-                    </p>
-                </div>
+<body class="overflow-x-hidden">
+    <div class="wrapper" id="app">
+        <header id="header" class="fixed w-full px-8 py-6 max-w-7xl mx-auto z-10 transition-transform duration-300">
+            <div class="p-4 flex justify-between items-center bg-[#f4f3ec80] rounded-full md:max-w-4xl mx-auto">
+                <a href="#" class="text-2xl font-bold">
+                    <img src="assets/images/logo.svg" alt="Nudge logo" class="h-8">
+                </a>
+                <nav class="space-x-8 hidden md:block text-sm">
+                    <a v-for="item in content.nav?.items" :key="item.name" :href="item.href"
+                        class="hover:text-black/70 rounded-full">{{ item.name }}</a>
+                </nav>
             </div>
-        </section>
+        </header>
 
-        <section class="py-20">
-            <div class="max-w-6xl mx-auto px-4">
-                <div class="mb-16">
-                    <h3 class="text-3xl font-semibold mb-4">How Nudge works</h3>
-                    <p class="text-[#6f6c5b] text-balance">
-                        Technology designed to strengthen engagement and adherence.
+        <main class="main-content bg-[#fbfcfc]">
+            <section class="text-center pt-24 pb-10 bg-gradient-to-b from-[#dcd9c9] to-[#dddacb]/0">
+                <div class="max-w6xl px-4">
+                    <h2 class="text-5xl md:text-6xl font-semibold mb-6 mt-10">
+                        {{content.hero?.title}}
+                    </h2>
+                    <p class="text-lg text-[#6f6c5b] text-balance max-w-2xl mx-auto mb-8">
+                        {{content.hero?.description}}
                     </p>
+                    <a href="#" class="bg-black text-white px-6 py-3 rounded-full">
+                        {{content.hero?.cta?.text}}
+                    </a>
+
                 </div>
-                <div class="space-y-20 w-full [&>div:nth-child(even)>div:first-child]:md:order-2
-                 [&>div:nth-child(even)>figure]:md:order-1">
-                    <div class="grid md:grid-cols-2 gap-12 items-center">
-                        <div class="max-w-md">
-                            <span
-                                class="inline-flex bg-[#f3f2eb] rounded-full px-3 py-2 text-xs font-medium mb-4">Nudges</span>
-                            <h4 class="text-xl font-semibold mb-3">Support tailored to each individual</h4>
-                            <p class="text-balance text-[#6f6c5b]">
-                                Nudge delivers personalized micro-interventions based on behavior, timing, and context.
-                                Each
-                                message feels relevant and actionable, helping patients stay engaged between visits.
-                            </p>
-                        </div>
 
-                        <figure class="w-full">
-                            <img src="assets/images/image-1.avif" alt="Nudge platform screenshot"
-                                class="w-full h-auto rounded-lg shadow-lg" />
-                        </figure>
-                    </div>
-                    <div class="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
-                        <div class="max-w-md">
-                            <span
-                                class="inline-flex bg-[#f3f2eb] rounded-full px-3 py-2 text-xs font-medium mb-4">Workflows</span>
-                            <h4 class="text-xl font-semibold mb-3">Automate journeys with precision</h4>
-                            <p class="text-balance text-[#6f6c5b]">
-                                Create structured care journeys using delays, schedules, and branching logic. Workflows
-                                adapt to user behavior and deliver nudges at the right moment, keeping people on track
-                                without manual follow-up.
-                            </p>
-                        </div>
+                <video autoplay muted loop class="w-full h-auto mt-2 mix-blend-darken">
+                    <source :src="content.hero.video.src" type="video/mp4">
+                    Your browser does not support the video tag.
+            </section>
 
-                        <figure class="w-full">
-                            <img src="assets/images/image-2.avif" alt="Nudge platform screenshot"
-                                class="w-full h-auto rounded-lg shadow-lg" />
-                        </figure>
-                    </div>
-                    <div class="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
-                        <div class="max-w-md">
-                            <span
-                                class="inline-flex bg-[#f3f2eb] rounded-full px-3 py-2 text-xs font-medium mb-4">Insights</span>
-                            <h4 class="text-xl font-semibold mb-3">Spot patterns before issues escalate</h4>
-                            <p class="text-balance text-[#6f6c5b]">
-                                Built-in analytics track engagement and behavior across programs. AI surfaces early
-                                signals so care teams can act before problems grow.
-                            </p>
-                        </div>
 
-                        <figure class="w-full">
-                            <img src="assets/images/image-3.avif" alt="Nudge platform screenshot"
-                                class="w-full h-auto rounded-lg shadow-lg" />
-                        </figure>
-                    </div>
-                    <div class="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
-                        <div class="max-w-md">
-                            <span
-                                class="inline-flex bg-[#f3f2eb] rounded-full px-3 py-2 text-xs font-medium mb-4">Rewards</span>
-                            <h4 class="text-xl font-semibold mb-3">Reinforce progress with feedback and check-ins</h4>
-                            <p class="text-balance text-[#6f6c5b]">
-                                Keep users engaged with streaks, rewards, and supportive feedback. Enable human or
-                                AI-powered check-ins when extra guidance is needed.
-                            </p>
-                        </div>
+            <section class="py-10 text-center">
+                <h3 class="text-3xl font-semibold mb-4">
+                    {{content.behaviorChangeSection.intro?.heading}}
+                </h3>
+                <p class="text-[#6f6c5b]">
+                    {{content.behaviorChangeSection.intro?.description}}
+                </p>
 
-                        <figure class="w-full">
-                            <img src="assets/images/image-4.avif" alt="Nudge platform screenshot"
-                                class="w-full h-auto rounded-lg shadow-lg" />
-                        </figure>
-                    </div>
-                    <div class="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
-                        <div class="max-w-md">
-                            <span class="inline-flex bg-[#f3f2eb] rounded-full px-3 py-2 text-xs font-medium mb-4">User
-                                Portal</span>
-                            <h4 class="text-xl font-semibold mb-3">A simple experience for patients and caregivers</h4>
-                            <p class="text-balance text-[#6f6c5b]">
-                                Users access Nudges through SMS, email, or secure links. No apps or logins are required.
-                                The portal is intuitive, branded, and designed to reduce friction.
-                            </p>
-                        </div>
-
-                        <figure class="w-full">
-                            <img src="assets/images/image-5.avif" alt="Nudge platform screenshot"
-                                class="w-full h-auto rounded-lg shadow-lg" />
-                        </figure>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="py-20">
-            <div class="max-w-6xl mx-auto px-4">
-                <div class="grid grid-cols-1 md:grid-cols-6 gap-8 md:gap-20 lg:gap-30 items-center">
-                    <figure class="md:col-span-2 bg-[#f3f2eb] rounded-lg">
-                        <img src="assets/images/anthony.avif" alt="Anthony Como" class="w-full h-auto">
-                    </figure>
-                    <div class="md:col-span-4 max-w-3xl">
-                        <p
-                            class="mb-5 text-black font-bold text-4xl [&>mark]:bg-gradient-to-r from-[#e8e6d9]/70 to-[#dddacb]/70 [&>mark]:text-[#3b392f] [&>mark]:bg-transparent">
-                            "Nudge extends care <mark>beyond therapy</mark> without increasing workload. It helps us
-                            monitor progress, reinforce coping skills, and provide daily support, <mark>significantly
-                                improving</mark> our behavioral health approach."
-                        </p>
-                        <p class="font-semibold mt-3">Anthony Como</p>
-                        <p class="text-neutral-500 text-sm mt-1">Founder, KuduCare</p>
-                        <svg class="icon w-[95px] h-5 mt-2">
-                            <use xlink:href="#kuducare"></use>
+                <div class="pt-20 px-6 max-w-6xl mx-auto grid md:grid-cols-3 gap-12">
+                    <div v-for="(highlight, index) in content.behaviorChangeSection.highlights" :key="index">
+                        <svg class="icon w-10 h-10 mx-auto mb-4">
+                            <use :xlink:href="highlight.icon"></use>
                         </svg>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <section class="py-20">
-            <div class="max-w-6xl mx-auto">
-                <div class="flex flex-row gap-8 md:gap-20 lg:gap-30 mb-16 items-center">
-                    <div class="w-1/2">
-                        <span class="inline-flex bg-[#f3f2eb] rounded-full px-3 py-2 text-xs font-medium mb-4">User
-                            Benefits</span>
-                        <h3 class="text-3xl font-semibold mb-4">Real value for patients, caregivers, and care teams.
-                        </h3>
-                        <p class="text-[#6f6c5b] text-balance">
-                            See how Nudge improves outcomes while reducing the effort required to deliver consistent,
-                            high-quality care.
+                        <h4 class="text-xl font-semibold mb-3">{{highlight.title}}</h4>
+                        <p class="text-[#6f6c5b]">
+                            {{highlight.description}}
                         </p>
                     </div>
-                    <div class="w-1/2"></div>
                 </div>
-                <div class="grid md:grid-cols-2 gap-12 slider-wrapper-nav">
-                    <div class="slider slider-for h-full 
-            [&_.slick-list]:h-full 
-            [&_.slick-track]:h-full">
-                        <div class="" tabindex="-1" role="option" aria-describedby="slick-slide120">
-                            <figure class="w-full">
-                                <img src="assets/images/slider-1-1.avif" alt="Nudge platform screenshot"
-                                    class="w-full h-auto rounded-lg shadow-lg" />
-                            </figure>
+            </section>
 
+            <section class="py-10">
+                <div class="max-w-6xl mx-auto px-4">
+                    <div class="flex flex-row gap-8 md:gap-20 lg:gap-30 mb-16 items-center">
+                        <div class="w-1/2">
+                            <h3 class="text-3xl font-semibold mb-4">
+                                {{content.useCasesSection?.heading}}
+                            </h3>
+                            <p class="text-[#6f6c5b] text-balance">
+                                {{content.useCasesSection?.description}}
+                            </p>
                         </div>
-                        <div class="" role="option" aria-describedby="">
-                            <figure class="w-full">
-                                <img src="assets/images/slider-1-2.avif" alt="Nudge platform screenshot"
-                                    class="w-full h-auto rounded-lg shadow-lg" />
-                            </figure>
-                        </div>
-                        <div class="" role="option" aria-describedby="">
-                            <figure class="w-full">
-                                <img src="assets/images/slider-1-3.avif" alt="Nudge platform screenshot"
-                                    class="w-full h-auto rounded-lg shadow-lg" />
-                            </figure>
-                        </div>
-                        <div class="" role="option" aria-describedby="">
-                            <figure class="w-full">
-                                <img src="assets/images/slider-1-4.avif" alt="Nudge platform screenshot"
-                                    class="w-full h-auto rounded-lg shadow-lg" />
-                            </figure>
+                        <div class="w-1/2 flex flex-row justify-end items-center gap-4">
+                            <a :href="content.useCasesSection.cta.href"
+                                class="inline-flex bg-[#f3f2eb] rounded-full px-3 py-3 text-sm font-medium leading-none">
+                                {{content.useCasesSection.cta.text}}</a>
+                            <div class="slick-arrow relative flex space-x-2 py-1"></div>
                         </div>
                     </div>
-
-                    <div class="slider slider-nav h-full 
-            [&_.slick-list]:h-full 
-            [&_.slick-track]:h-full" role="toolbar">
-                        <div class="hover:bg-[#f3f2eb] [.slick-current_&]:bg-[#f3f2eb] p-5 rounded-md" role="option"
-                            aria-describedby="">
-                            <h3 class="font-bold mb-3">Improve patient outcomes</h3>
-                            <p data-expand
-                                class="overflow-hidden transition-[height,opacity] duration-500 ease-in-out opacity-0">
-                                Help patients build healthier routines, reflect on symptoms, and stay engaged in their
-                                care.
-                            </p>
-                        </div>
-                        <div class="hover:bg-[#f3f2eb] [.slick-current_&]:bg-[#f3f2eb] p-5 rounded-md" role="option"
-                            aria-describedby="">
-                            <h3 class="font-bold mb-3">Increase care team efficiency</h3>
-                            <p data-expand
-                                class="overflow-hidden transition-[height,opacity] duration-500 ease-in-out opacity-0">
-                                Automate follow-up, streamline workflows, and free clinicians to focus on what matters
-                                most.
-                            </p>
-                        </div>
-                        <div class="hover:bg-[#f3f2eb] [.slick-current_&]:bg-[#f3f2eb] p-5 rounded-md" role="option"
-                            aria-describedby="">
-                            <h3 class="font-bold mb-3">Strengthen engagement and adherence</h3>
-                            <p data-expand
-                                class="overflow-hidden transition-[height,opacity] duration-500 ease-in-out opacity-0">
-                                Keep individuals progressing through timely, simple micro-interventions.
-                            </p>
-                        </div>
-                        <div class="hover:bg-[#f3f2eb] [.slick-current_&]:bg-[#f3f2eb] p-5 rounded-md" role="option"
-                            aria-describedby="">
-                            <h3 class="font-bold mb-3">Support Reimbursable Care Models</h3>
-                            <p data-expand
-                                class="overflow-hidden transition-[height,opacity] duration-500 ease-in-out opacity-0">
-                                Enable scalable between-visit engagement aligned with RTM billing and documentation
-                                needs.
-                            </p>
+                    <div class="usecase-slider">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 [&>*]:!-mx-5">
+                            <div class="group px-5" v-for="(item, index) in content.useCasesSection.items" :key="index">
+                                <div class="aspect-auto relative bg-[#f3f2eb] rounded-2xl overflow-hidden shadow-md">
+                                    <img :src="item?.image" class="w-full h-80 object-cover" />
+                                    <div class="absolute top-4 right-4 
+                      w-10 h-10 flex items-center justify-center
+                      bg-white rounded-full shadow-md 
+                      text-gray-600 text-xl cursor-pointer
+                      group-hover:bg-gray-100 transition">
+                                        +
+                                    </div>
+                                </div>
+                                <h3 class="mt-6 text-xl font-medium text-gray-800">
+                                    {{item.title}}
+                                </h3>
+                                <p class="mt-3 text-gray-600 leading-relaxed">
+                                    {{item.description}}
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </section>
 
-
-        </section>
-
-        <section class="py-20">
-            <div class="max-w-6xl mx-auto">
-                <div class="flex flex-row gap-8 md:gap-20 lg:gap-30 mb-16 items-center">
-                    <div class="w-1/2">
-                        <span class="inline-flex bg-[#f3f2eb] rounded-full px-3 py-2 text-xs font-medium mb-4">User
-                            Science</span>
-                        <h3 class="text-3xl font-semibold mb-4">Grounded in behavioral science. Designed for real-world
-                            care.
+            <section class="py-10">
+                <div class="max-w-6xl mx-auto px-4">
+                    <div class="mb-16 text-center lg:text-left">
+                        <h3 class="text-3xl font-semibold mb-4">
+                            {{content.howItWorks.intro?.heading}}
                         </h3>
                         <p class="text-[#6f6c5b] text-balance">
-                            Effective care requires more than instructions. Nudge helps people overcome the cognitive,
-                            emotional, and behavioral barriers that limit follow-through.
+                            {{content.howItWorks.intro?.description}}
                         </p>
                     </div>
-                    <div class="w-1/2"></div>
-                </div>
-                <div class="grid md:grid-cols-2 gap-12 slider-wrapper-nav">
-                    <div class="slider slider-nav h-full 
-            [&_.slick-list]:h-full 
-            [&_.slick-track]:h-full" role="toolbar">
-                        <div class="hover:bg-[#f3f2eb] [.slick-current_&]:bg-[#f3f2eb] p-5 rounded-md" role="option"
-                            aria-describedby="">
-                            <h3 class="font-bold mb-3">Reducing cognitive overload</h3>
-                            <p data-expand
-                                class="overflow-hidden transition-[height,opacity] duration-500 ease-in-out opacity-0">
-                                Nudge breaks complex instructions into small, manageable actions that feel doable.
-                            </p>
-                        </div>
-                        <div class="hover:bg-[#f3f2eb] [.slick-current_&]:bg-[#f3f2eb] p-5 rounded-md" role="option"
-                            aria-describedby="">
-                            <h3 class="font-bold mb-3">Supporting habit formation</h3>
-                            <p data-expand
-                                class="overflow-hidden transition-[height,opacity] duration-500 ease-in-out opacity-0">
-                                Short, consistent interactions help healthy behaviors stick over time.
-                            </p>
-                        </div>
-                        <div class="hover:bg-[#f3f2eb] [.slick-current_&]:bg-[#f3f2eb] p-5 rounded-md" role="option"
-                            aria-describedby="">
-                            <h3 class="font-bold mb-3">Creating emotional connection</h3>
-                            <p data-expand
-                                class="overflow-hidden transition-[height,opacity] duration-500 ease-in-out opacity-0">
-                                Supportive guidance, reflective prompts, and positive reinforcement meet people where
-                                they are emotionally.
-                            </p>
-                        </div>
-                        <div class="hover:bg-[#f3f2eb] [.slick-current_&]:bg-[#f3f2eb] p-5 rounded-md" role="option"
-                            aria-describedby="">
-                            <h3 class="font-bold mb-3">Enabling timely support</h3>
-                            <p data-expand
-                                class="overflow-hidden transition-[height,opacity] duration-500 ease-in-out opacity-0">
-                                Nudge provides micro-interventions when they matter most, strengthening continuity of
-                                care.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="slider slider-for h-full 
-            [&_.slick-list]:h-full 
-            [&_.slick-track]:h-full">
-                        <div class="" tabindex="-1" role="option" aria-describedby="slick-slide120">
-                            <figure class="w-full">
-                                <img src="assets/images/slider-2-1.avif" alt="Nudge platform screenshot"
-                                    class="w-full h-auto rounded-lg shadow-lg" />
-                            </figure>
+                    <div class="space-y-20 w-full md:[&>div:nth-child(even)>div:first-child]:md:order-2
+                 md:[&>div:nth-child(odd)>figure]:md:order-1">
 
-                        </div>
-                        <div class="" role="option" aria-describedby="">
+                        <div v-for="(feature, index) in content.howItWorks.features" :key="index"
+                            class="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
                             <figure class="w-full">
-                                <img src="assets/images/slider-2-2.avif" alt="Nudge platform screenshot"
+                                <img :src="feature.image" :alt="feature.title"
                                     class="w-full h-auto rounded-lg shadow-lg" />
                             </figure>
-                        </div>
-                        <div class="" role="option" aria-describedby="">
-                            <figure class="w-full">
-                                <img src="assets/images/slider-2-3.avif" alt="Nudge platform screenshot"
-                                    class="w-full h-auto rounded-lg shadow-lg" />
-                            </figure>
-                        </div>
-                        <div class="" role="option" aria-describedby="">
-                            <figure class="w-full">
-                                <img src="assets/images/slider-2-4.avif" alt="Nudge platform screenshot"
-                                    class="w-full h-auto rounded-lg shadow-lg" />
-                            </figure>
+                            <div class="max-w-md">
+                                <span
+                                    class="inline-flex bg-[#f3f2eb] rounded-full px-3 py-2 text-xs font-medium mb-4">{{feature.tag}}</span>
+                                <h4 class="text-xl font-semibold mb-3">{{feature.title}}</h4>
+                                <p class="text-balance text-[#6f6c5b]">
+                                    {{feature.description}}
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </section>
 
-
-        </section>
-
-        <section class="py-20">
-            <div class="max-w-6xl px-4 mx-auto">
-                <a href="#"
-                    class="inline-block relative bg-[#f3f2eb] rounded-lg hover:bg-[#e8e6d9] rounded-2xl overflow-hidden">
-                    <!-- Image with transparent background -->
-                    <img src="assets/images/partners.avif" alt="Group illustration"
-                        class="w-full h-auto object-contain" />
-
-                    <!-- Overlay Text -->
-                    <div
-                        class="md:absolute left-0 right-0 bottom-0 flex flex-col justify-center px-8 py-10  rounded-2xl">
-                        <div class="w-[calc(100%-75%)]">
-                            <svg class="icon w-[95px] h-5 mb-4">
+            <section class="py-10">
+                <div class="max-w-6xl mx-auto px-4">
+                    <div class="grid grid-cols-1 md:grid-cols-6 gap-8 md:gap-20 lg:gap-30 items-center">
+                        <figure class="md:col-span-2 bg-[#f3f2eb] rounded-lg">
+                            <img src="assets/images/anthony.avif" alt="Anthony Como" class="w-full h-auto">
+                        </figure>
+                        <div class="md:col-span-4 max-w-2xl">
+                            <p class="mb-5 text-black font-bold max-md:text-2xl lg:text-4xl">
+                                "Nudge extends care <mark
+                                    class="bg-transparent text-[#3b392f] bg-gradient-to-r from-[#e8e6d9]/70 to-[#dddacb]/70">beyond
+                                    therapy</mark> without increasing workload. It helps us
+                                monitor progress, reinforce coping skills, and provide daily support,
+                                <mark
+                                    class="bg-transparent text-[#3b392f] bg-gradient-to-r from-[#e8e6d9]/70 to-[#dddacb]/70">significantly
+                                    improving</mark> our behavioral health approach."
+                            </p>
+                            <p class="font-semibold mt-3">Anthony Como</p>
+                            <p class="text-neutral-500 text-sm mt-1">Founder, KuduCare</p>
+                            <svg class="icon w-[95px] h-5 mt-2">
                                 <use xlink:href="#kuducare"></use>
                             </svg>
-
-                            <p class="text-balance text-base text-[#6f6c5b]">
-                                Supporting caregivers with timely guidance, emotional support strategies, and pathways
-                                to
-                                mental
-                                health care.
-                            </p>
                         </div>
                     </div>
-                </a>
+                </div>
+            </section>
+
+
+            <section class="py-10">
+                <div class="max-w-6xl mx-auto px-4">
+                    <div class="flex flex-col lg:flex-row gap-8 md:gap-20 lg:gap-30 mb-16 items-center">
+                        <div class="w-full lg:w-1/2">
+                            <span class="inline-flex bg-[#f3f2eb] rounded-full px-3 py-2 text-xs font-medium mb-4">User
+                                Benefits</span>
+                            <h3 class="text-3xl font-semibold mb-4">Real value for patients, caregivers, and care teams.
+                            </h3>
+                            <p class="text-[#6f6c5b] text-balance">
+                                See how Nudge improves outcomes while reducing the effort required to deliver
+                                consistent,
+                                high-quality care.
+                            </p>
+                        </div>
+                        <div class="w-full lg:w-1/2"></div>
+                    </div>
+                    <div class="grid max-md:grid-cols-1 md:grid-cols-2 gap-12 slider-wrapper-nav">
+                        <div class="h-full
+            [&_.slick-list]:h-full 
+            [&_.slick-track]:h-full max-md:hidden">
+                            <div class="slider slider-for">
+                                <div class="" tabindex="-1" role="option" aria-describedby="slick-slide120">
+                                    <figure class="w-full">
+                                        <img src="assets/images/slider-1-1.avif" alt="Nudge platform screenshot"
+                                            class="w-full h-auto rounded-lg shadow-lg" />
+                                    </figure>
+
+                                </div>
+                                <div class="" role="option" aria-describedby="">
+                                    <figure class="w-full">
+                                        <img src="assets/images/slider-1-2.avif" alt="Nudge platform screenshot"
+                                            class="w-full h-auto rounded-lg shadow-lg" />
+                                    </figure>
+                                </div>
+                                <div class="" role="option" aria-describedby="">
+                                    <figure class="w-full">
+                                        <img src="assets/images/slider-1-3.avif" alt="Nudge platform screenshot"
+                                            class="w-full h-auto rounded-lg shadow-lg" />
+                                    </figure>
+                                </div>
+                                <div class="" role="option" aria-describedby="">
+                                    <figure class="w-full">
+                                        <img src="assets/images/slider-1-4.avif" alt="Nudge platform screenshot"
+                                            class="w-full h-auto rounded-lg shadow-lg" />
+                                    </figure>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="h-full 
+            [&_.slick-list]:h-full 
+            [&_.slick-track]:h-full">
+                            <div class="slider slider-nav" role="toolbar">
+                                <div class="hover:bg-[#f3f2eb] [.slick-current_&]:bg-[#f3f2eb] p-5 rounded-md"
+                                    role="option" aria-describedby="">
+                                    <h3 class="font-bold mb-3">Improve patient outcomes</h3>
+                                    <div data-expand
+                                        class="overflow-hidden transition-[height,opacity] duration-500 ease-in-out opacity-0">
+                                        <p>Help patients build healthier routines, reflect on symptoms, and stay engaged
+                                            in
+                                            their
+                                            care.</p>
+                                        <figure class="w-full hidden max-md:block mt-4">
+                                            <img src="assets/images/slider-1-1.avif" alt="Nudge platform screenshot"
+                                                class="w-full h-auto rounded-lg shadow-lg" />
+                                        </figure>
+                                    </div>
+                                </div>
+                                <div class="hover:bg-[#f3f2eb] [.slick-current_&]:bg-[#f3f2eb] p-5 rounded-md"
+                                    role="option" aria-describedby="">
+                                    <h3 class="font-bold mb-3">Increase care team efficiency</h3>
+                                    <div data-expand
+                                        class="overflow-hidden transition-[height,opacity] duration-500 ease-in-out opacity-0">
+                                        <p>Automate follow-up, streamline workflows, and free clinicians to focus on
+                                            what
+                                            matters
+                                            most.</p>
+                                        <figure class="w-full hidden max-md:block mt-4">
+                                            <img src="assets/images/slider-1-2.avif" alt="Nudge platform screenshot"
+                                                class="w-full h-auto rounded-lg shadow-lg" />
+                                        </figure>
+                                    </div>
+                                </div>
+                                <div class="hover:bg-[#f3f2eb] [.slick-current_&]:bg-[#f3f2eb] p-5 rounded-md"
+                                    role="option" aria-describedby="">
+                                    <h3 class="font-bold mb-3">Strengthen engagement and adherence</h3>
+                                    <div data-expand
+                                        class="overflow-hidden transition-[height,opacity] duration-500 ease-in-out opacity-0">
+                                        <p>Keep individuals progressing through timely, simple micro-interventions.
+                                        </p>
+                                        <figure class="w-full hidden max-md:block mt-4">
+                                            <img src="assets/images/slider-1-3.avif" alt="Nudge platform screenshot"
+                                                class="w-full h-auto rounded-lg shadow-lg" />
+                                        </figure>
+                                    </div>
+                                </div>
+                                <div class="hover:bg-[#f3f2eb] [.slick-current_&]:bg-[#f3f2eb] p-5 rounded-md"
+                                    role="option" aria-describedby="">
+                                    <h3 class="font-bold mb-3">Support Reimbursable Care Models</h3>
+                                    <div data-expand
+                                        class="overflow-hidden transition-[height,opacity] duration-500 ease-in-out opacity-0">
+                                        <p>Enable scalable between-visit engagement aligned with RTM billing and
+                                            documentation
+                                            needs.
+                                        </p>
+                                        <figure class="w-full hidden max-md:block mt-4">
+                                            <img src="assets/images/slider-1-4.avif" alt="Nudge platform screenshot"
+                                                class="w-full h-auto rounded-lg shadow-lg" />
+                                        </figure>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+
+            </section>
+
+            <section class="py-10">
+                <div class="max-w-6xl mx-auto px-4">
+                    <div class="flex flex-col md:flex-row gap-8 md:gap-20 lg:gap-30 mb-16 items-center">
+                        <div class="w-full md:w-1/2">
+                            <span class="inline-flex bg-[#f3f2eb] rounded-full px-3 py-2 text-xs font-medium mb-4">User
+                                Science</span>
+                            <h3 class="text-3xl font-semibold mb-4">Grounded in behavioral science. Designed for
+                                real-world
+                                care.
+                            </h3>
+                            <p class="text-[#6f6c5b] text-balance">
+                                Effective care requires more than instructions. Nudge helps people overcome the
+                                cognitive,
+                                emotional, and behavioral barriers that limit follow-through.
+                            </p>
+                        </div>
+                        <div class="w-full md:w-1/2"></div>
+                    </div>
+                    <div class="grid max-md:grid-cols-1 md:grid-cols-2 gap-12 slider-wrapper-nav">
+                        <div class="h-full 
+            [&_.slick-list]:h-full 
+            [&_.slick-track]:h-full">
+                            <div class="slider slider-nav" role="toolbar">
+                                <div class="hover:bg-[#f3f2eb] [.slick-current_&]:bg-[#f3f2eb] p-5 rounded-md"
+                                    role="option" aria-describedby="">
+                                    <h3 class="font-bold mb-3">Reducing cognitive overload</h3>
+
+                                    <div data-expand
+                                        class="overflow-hidden transition-[height,opacity] duration-500 ease-in-out opacity-0">
+                                        <p>Nudge breaks complex instructions into small, manageable actions that feel
+                                            doable.</p>
+                                        <figure class="w-full hidden max-md:block mt-4">
+                                            <img src="assets/images/slider-2-1.avif" alt="Nudge platform screenshot"
+                                                class="w-full h-auto rounded-lg shadow-lg" />
+                                        </figure>
+                                    </div>
+
+                                </div>
+                                <div class="hover:bg-[#f3f2eb] [.slick-current_&]:bg-[#f3f2eb] p-5 rounded-md"
+                                    role="option" aria-describedby="">
+                                    <h3 class="font-bold mb-3">Supporting habit formation</h3>
+                                    <div data-expand
+                                        class="overflow-hidden transition-[height,opacity] duration-500 ease-in-out opacity-0">
+                                        <p>Short, consistent interactions help healthy behaviors stick over time.</p>
+                                        <figure class="w-full hidden max-md:block mt-4">
+                                            <img src="assets/images/slider-2-2.avif" alt="Nudge platform screenshot"
+                                                class="w-full h-auto rounded-lg shadow-lg" />
+                                        </figure>
+                                    </div>
+                                </div>
+                                <div class="hover:bg-[#f3f2eb] [.slick-current_&]:bg-[#f3f2eb] p-5 rounded-md"
+                                    role="option" aria-describedby="">
+                                    <h3 class="font-bold mb-3">Creating emotional connection</h3>
+                                    <div data-expand
+                                        class="overflow-hidden transition-[height,opacity] duration-500 ease-in-out opacity-0">
+                                        <p>Supportive guidance, reflective prompts, and positive reinforcement meet
+                                            people
+                                            where
+                                            they are emotionally.
+                                        </p>
+                                        <figure class="w-full hidden max-md:block mt-4">
+                                            <img src="assets/images/slider-2-3.avif" alt="Nudge platform screenshot"
+                                                class="w-full h-auto rounded-lg shadow-lg" />
+                                        </figure>
+                                    </div>
+                                </div>
+                                <div class="hover:bg-[#f3f2eb] [.slick-current_&]:bg-[#f3f2eb] p-5 rounded-md"
+                                    role="option" aria-describedby="">
+                                    <h3 class="font-bold mb-3">Enabling timely support</h3>
+                                    <div data-expand
+                                        class="overflow-hidden transition-[height,opacity] duration-500 ease-in-out opacity-0">
+                                        <p>Nudge provides micro-interventions when they matter most, strengthening
+                                            continuity
+                                            of
+                                            care.</p>
+                                        <figure class="w-full hidden max-md:block mt-4">
+                                            <img src="assets/images/slider-2-4.avif" alt="Nudge platform screenshot"
+                                                class="w-full h-auto rounded-lg shadow-lg" />
+                                        </figure>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="h-full 
+            [&_.slick-list]:h-full 
+            [&_.slick-track]:h-full max-md:hidden">
+                            <div class="slider slider-for">
+                                <div class="" tabindex="-1" role="option" aria-describedby="slick-slide120">
+                                    <figure class="w-full">
+                                        <img src="assets/images/slider-2-1.avif" alt="Nudge platform screenshot"
+                                            class="w-full h-auto rounded-lg shadow-lg" />
+                                    </figure>
+
+                                </div>
+                                <div class="" role="option" aria-describedby="">
+                                    <figure class="w-full">
+                                        <img src="assets/images/slider-2-2.avif" alt="Nudge platform screenshot"
+                                            class="w-full h-auto rounded-lg shadow-lg" />
+                                    </figure>
+                                </div>
+                                <div class="" role="option" aria-describedby="">
+                                    <figure class="w-full">
+                                        <img src="assets/images/slider-2-3.avif" alt="Nudge platform screenshot"
+                                            class="w-full h-auto rounded-lg shadow-lg" />
+                                    </figure>
+                                </div>
+                                <div class="" role="option" aria-describedby="">
+                                    <figure class="w-full">
+                                        <img src="assets/images/slider-2-4.avif" alt="Nudge platform screenshot"
+                                            class="w-full h-auto rounded-lg shadow-lg" />
+                                    </figure>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+            </section>
+
+            <section class="py-10">
+                <div class="max-w-6xl px-4 mx-auto">
+                    <a href="#"
+                        class="inline-block relative bg-[#f3f2eb] rounded-lg hover:bg-[#e8e6d9] rounded-2xl overflow-hidden">
+                        <img src="assets/images/partners.avif" alt="Group illustration"
+                            class="w-full h-auto object-contain" />
+
+
+                        <div
+                            class="md:absolute left-0 right-0 bottom-0 flex flex-col justify-center px-8 py-10  rounded-2xl">
+                            <div class="md:w-[calc(100%-75%)]">
+                                <svg class="icon w-[95px] h-5 mb-4">
+                                    <use xlink:href="#kuducare"></use>
+                                </svg>
+
+                                <p class="text-balance text-base text-[#6f6c5b]">
+                                    Supporting caregivers with timely guidance, emotional support strategies, and
+                                    pathways
+                                    to
+                                    mental
+                                    health care.
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="py-10 pb-0 bg-gradient-to-t from-[#dcd9c9] to-[#dddacb]/0">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="text-center text-[#6f6c5b]">
+                    <h3 class="text-4xl font-semibold mb-6 text-black">Let's talk</h3>
+                    <p class="mb-8 text-balance text-xl max-w-2xl mx-auto">
+                        Contact us to explore how Nudge can strengthen engagement, adherence, and between-visit support.
+                    </p>
+                    <a href="#" class="bg-black text-white px-6 py-3 rounded-full">
+                        Get in touch
+                    </a>
+                </div>
+
+                <div class="w-full flex justify-center my-20">
+                    <svg viewBox="0 0 1294 447" preserveAspectRatio="xMidYMid meet"
+                        class="w-full max-w-[1100px] h-auto">
+                        <use href="#nudge-logo"></use>
+                    </svg>
+                </div>
+
+                <div
+                    class="grid max-md:grid-cols-1 md:grid-cols-2 max-md:text-center md:justify-between gap-10 text-[#6f6c5b]">
+                    <span>
+                        Nudge Technologies LLC
+                    </span>
+                    <nav class="space-x-4 flex max-md:justify-center md:justify-start md:justify-end">
+                        <a href="#">Privacy</a>
+                        <a href="#">Terms</a>
+                    </nav>
+                </div>
             </div>
 
-
-        </section>
-
-
-
-    </main>
-
-    <footer class="py-10 pb-0 bg-gradient-to-t from-[#dcd9c9] to-[#dddacb]/0">
-
-        <div class="max-w-6xl mx-auto px-4">
-
-            <div class="text-center text-[#6f6c5b]">
-                <h3 class="text-4xl font-semibold mb-6 text-black">Let's talk</h3>
-                <p class="mb-8 text-balance text-xl max-w-2xl mx-auto">
-                    Contact us to explore how Nudge can strengthen engagement, adherence, and between-visit support.
-                </p>
-                <a href="#" class="bg-black text-white px-6 py-3 rounded-full">
-                    Get in touch
-                </a>
+            <div class="trees-container relative overflow-hidden h-[400px]">
+                <div
+                    class="tree-layer absolute -left-[300px] w-[900px] will-change-transform transition-transform duration-300 ease-out">
+                    <img src="assets/images/full-tree.webp" class="w-full block" />
+                </div>
+                <div
+                    class="tree-layer absolute left-[300px] w-[900px] will-change-transform transition-transform duration-300 ease-out">
+                    <img src="assets/images/full-tree.webp" class="w-full block" />
+                </div>
+                <div
+                    class="tree-layer absolute left-[1000px] w-[900px] will-change-transform transition-transform duration-300 ease-out">
+                    <img src="assets/images/full-tree.webp" class="w-full block" />
+                </div>
+                <div
+                    class="tree-layer absolute  -right-[600px] w-[900px] will-change-transform transition-transform duration-300 ease-out">
+                    <img src="assets/images/full-tree.webp" class="w-full block scale-x-[-1]" />
+                </div>
             </div>
+        </footer>
 
-            <div class="w-full flex justify-center my-20">
-                <svg viewBox="0 0 1294 447" preserveAspectRatio="xMidYMid meet" class="w-full max-w-[1100px] h-auto">
-                    <use href="#nudge-logo"></use>
-                </svg>
-            </div>
-
-            <div class="grid md:grid-cols-2 justify-between gap-10 text-[#6f6c5b]">
-                <span>
-                    Nudge Technologies LLC
-                </span>
-
-                <nav class="space-x-4 flex justify-start md:justify-end">
-                    <a href="#">Privacy</a>
-                    <a href="#">Terms</a>
-                </nav>
-
-            </div>
-        </div>
-
-      <div class="trees-container relative overflow-hidden h-[400px]">
-
-    <div class="tree-layer absolute top-[120px] -left-[300px] w-[900px] will-change-transform">
-        <img src="assets/images/full-tree.webp" class="w-full block" />
+        <svg width="0" height="0" class="hidden">
+            <symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="r-arrow">
+                <path fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+            </symbol>
+            <symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" id="chart">
+                <path fill="black"
+                    d="M224 200h-8V40a8 8 0 0 0-8-8h-56a8 8 0 0 0-8 8v40H96a8 8 0 0 0-8 8v40H48a8 8 0 0 0-8 8v64h-8a8 8 0 0 0 0 16h192a8 8 0 0 0 0-16M160 48h40v152h-40Zm-56 48h40v104h-40Zm-48 48h32v56H56Z">
+                </path>
+            </symbol>
+            <symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" id="chat">
+                <path fill="black"
+                    d="M88 104a8 8 0 0 1 8-8h64a8 8 0 0 1 0 16H96a8 8 0 0 1-8-8m8 40h64a8 8 0 0 0 0-16H96a8 8 0 0 0 0 16m136-88v128a16 16 0 0 1-16 16h-60.43l-13.68 23.94a16 16 0 0 1-27.78 0L100.43 200H40a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h176a16 16 0 0 1 16 16m-16 0H40v128h65.07a8 8 0 0 1 7 4l16 28l16-28a8 8 0 0 1 7-4H216Z">
+                </path>
+            </symbol>
+            <symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" id="graph">
+                <path fill="black"
+                    d="M200 152a31.84 31.84 0 0 0-19.53 6.68l-23.11-18A31.65 31.65 0 0 0 160 128c0-.74 0-1.48-.08-2.21l13.23-4.41A32 32 0 1 0 168 104c0 .74 0 1.48.08 2.21l-13.23 4.41A32 32 0 0 0 128 96a32.6 32.6 0 0 0-5.27.44L115.89 81A32 32 0 1 0 96 88a32.6 32.6 0 0 0 5.27-.44l6.84 15.4a31.92 31.92 0 0 0-8.57 39.64l-25.71 22.84a32.06 32.06 0 1 0 10.63 12l25.71-22.84a31.91 31.91 0 0 0 37.36-1.24l23.11 18A31.65 31.65 0 0 0 168 184a32 32 0 1 0 32-32m0-64a16 16 0 1 1-16 16a16 16 0 0 1 16-16M80 56a16 16 0 1 1 16 16a16 16 0 0 1-16-16M56 208a16 16 0 1 1 16-16a16 16 0 0 1-16 16m56-80a16 16 0 1 1 16 16a16 16 0 0 1-16-16m88 72a16 16 0 1 1 16-16a16 16 0 0 1-16 16">
+                </path>
+            </symbol>
+            <symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="l-arrow">
+                <path fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"></path>
+            </symbol>
+            <symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="plus">
+                <path fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M12 4.5v15m7.5-7.5h-15"></path>
+            </symbol>
+            <symbol fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 143 24" id="kuducare">
+                <path
+                    d="M1.90735e-05 23.3599V0.671862H4.41602V11.4559L13.952 0.639862H18.816L10.112 10.7199L19.36 23.3599H14.368L7.29602 13.5679L4.41602 16.5759V23.3599H1.90735e-05ZM19.339 17.0879V6.59186H23.627V16.1599C23.627 17.4399 23.8617 18.4105 24.331 19.0719C24.8004 19.7119 25.4937 20.0319 26.411 20.0319C26.9657 20.0319 27.5097 19.9252 28.043 19.7119C28.5977 19.4772 29.099 19.1359 29.547 18.6879C30.0164 18.2399 30.411 17.6745 30.731 16.9919V6.59186H35.019V18.5599C35.019 19.0079 35.0937 19.3279 35.243 19.5199C35.4137 19.7119 35.6804 19.8292 36.043 19.8719V23.3599C35.6164 23.4239 35.2537 23.4665 34.955 23.4879C34.6777 23.5305 34.4217 23.5519 34.187 23.5519C33.419 23.5519 32.7897 23.3812 32.299 23.0399C31.8297 22.6772 31.5524 22.1865 31.467 21.5679L31.371 20.2239C30.6244 21.3545 29.6644 22.2185 28.491 22.8159C27.3177 23.3919 26.027 23.6799 24.619 23.6799C22.891 23.6799 21.579 23.1252 20.683 22.0159C19.787 20.8852 19.339 19.2425 19.339 17.0879ZM37.2963 14.9759C37.2963 13.3545 37.6163 11.8932 38.2563 10.5919C38.8963 9.2692 39.7816 8.22386 40.9123 7.45586C42.0429 6.68786 43.3336 6.30386 44.7843 6.30386C46.0216 6.30386 47.1309 6.6132 48.1123 7.23186C49.1149 7.8292 49.8936 8.5972 50.4483 9.53586V-0.000137329H54.7363V18.5599C54.7363 19.0079 54.8109 19.3279 54.9603 19.5199C55.1096 19.7119 55.3656 19.8292 55.7283 19.8719V23.3599C54.9816 23.5092 54.3736 23.5839 53.9043 23.5839C53.1363 23.5839 52.4963 23.3919 51.9843 23.0079C51.4936 22.6239 51.2163 22.1225 51.1523 21.5039L51.0883 20.4479C50.4696 21.4932 49.6269 22.2932 48.5603 22.8479C47.5149 23.4025 46.4163 23.6799 45.2643 23.6799C44.1123 23.6799 43.0456 23.4559 42.0643 23.0079C41.1043 22.5599 40.2616 21.9412 39.5363 21.1519C38.8323 20.3625 38.2776 19.4452 37.8723 18.3999C37.4883 17.3332 37.2963 16.1919 37.2963 14.9759ZM50.4483 17.2159V13.2159C50.2349 12.5972 49.8936 12.0425 49.4243 11.5519C48.9549 11.0612 48.4323 10.6772 47.8563 10.3999C47.2803 10.1012 46.7043 9.95186 46.1283 9.95186C45.4669 9.95186 44.8696 10.0905 44.3363 10.3679C43.8029 10.6452 43.3336 11.0185 42.9283 11.4879C42.5443 11.9572 42.2456 12.5012 42.0323 13.1199C41.8403 13.7385 41.7443 14.3892 41.7443 15.0719C41.7443 15.7545 41.8509 16.4052 42.0643 17.0239C42.2989 17.6212 42.6296 18.1439 43.0563 18.5919C43.4829 19.0399 43.9736 19.3919 44.5283 19.6479C45.1043 19.9039 45.7229 20.0319 46.3843 20.0319C46.7896 20.0319 47.1949 19.9679 47.6003 19.8399C48.0269 19.6905 48.4216 19.4985 48.7843 19.2639C49.1683 19.0079 49.4989 18.7092 49.7763 18.3679C50.0749 18.0052 50.2989 17.6212 50.4483 17.2159ZM57.8253 17.0879V6.59186H62.1133V16.1599C62.1133 17.4399 62.3479 18.4105 62.8173 19.0719C63.2866 19.7119 63.9799 20.0319 64.8973 20.0319C65.4519 20.0319 65.9959 19.9252 66.5293 19.7119C67.0839 19.4772 67.5853 19.1359 68.0333 18.6879C68.5026 18.2399 68.8973 17.6745 69.2173 16.9919V6.59186H73.5053V18.5599C73.5053 19.0079 73.5799 19.3279 73.7293 19.5199C73.8999 19.7119 74.1666 19.8292 74.5293 19.8719V23.3599C74.1026 23.4239 73.7399 23.4665 73.4413 23.4879C73.1639 23.5305 72.9079 23.5519 72.6733 23.5519C71.9053 23.5519 71.2759 23.3812 70.7853 23.0399C70.3159 22.6772 70.0386 22.1865 69.9533 21.5679L69.8573 20.2239C69.1106 21.3545 68.1506 22.2185 66.9773 22.8159C65.8039 23.3919 64.5133 23.6799 63.1053 23.6799C61.3773 23.6799 60.0653 23.1252 59.1693 22.0159C58.2733 20.8852 57.8253 19.2425 57.8253 17.0879ZM75.5965 11.8399C75.5965 10.4532 75.8419 9.09853 76.3325 7.77586C76.8445 6.43186 77.5805 5.21586 78.5405 4.12786C79.5005 3.01853 80.6739 2.14386 82.0605 1.50386C83.4472 0.842529 85.0259 0.511862 86.7965 0.511862C88.8872 0.511862 90.6899 0.970529 92.2045 1.88786C93.7405 2.8052 94.8819 3.99986 95.6285 5.47186L92.2365 7.80786C91.8525 6.95453 91.3512 6.28253 90.7325 5.79186C90.1139 5.27986 89.4525 4.92786 88.7485 4.73586C88.0445 4.52253 87.3512 4.41586 86.6685 4.41586C85.5592 4.41586 84.5885 4.63986 83.7565 5.08786C82.9459 5.53586 82.2632 6.12253 81.7085 6.84786C81.1539 7.5732 80.7379 8.38386 80.4605 9.27986C80.2045 10.1759 80.0765 11.0719 80.0765 11.9679C80.0765 12.9705 80.2365 13.9412 80.5565 14.8799C80.8765 15.7972 81.3245 16.6185 81.9005 17.3439C82.4979 18.0479 83.2019 18.6132 84.0125 19.0399C84.8445 19.4452 85.7512 19.6479 86.7325 19.6479C87.4365 19.6479 88.1512 19.5305 88.8765 19.2959C89.6019 19.0612 90.2739 18.6879 90.8925 18.1759C91.5112 17.6639 91.9912 17.0025 92.3325 16.1919L95.9485 18.2719C95.5005 19.4025 94.7645 20.3625 93.7405 21.1519C92.7379 21.9412 91.6072 22.5385 90.3485 22.9439C89.0899 23.3492 87.8419 23.5519 86.6045 23.5519C84.9832 23.5519 83.5005 23.2212 82.1565 22.5599C80.8125 21.8772 79.6499 20.9812 78.6685 19.8719C77.7085 18.7412 76.9512 17.4825 76.3965 16.0959C75.8632 14.6879 75.5965 13.2692 75.5965 11.8399ZM96.382 18.3999C96.382 17.3119 96.6807 16.3625 97.278 15.5519C97.8967 14.7199 98.75 14.0799 99.838 13.6319C100.926 13.1839 102.174 12.9599 103.582 12.9599C104.286 12.9599 105.001 13.0132 105.726 13.1199C106.451 13.2265 107.081 13.3972 107.614 13.6319V12.7359C107.614 11.6692 107.294 10.8479 106.654 10.2719C106.035 9.69586 105.107 9.40786 103.87 9.40786C102.953 9.40786 102.078 9.56786 101.246 9.88786C100.414 10.2079 99.5393 10.6772 98.622 11.2959L97.246 8.47986C98.3553 7.75453 99.486 7.21053 100.638 6.84786C101.811 6.4852 103.038 6.30386 104.318 6.30386C106.707 6.30386 108.563 6.9012 109.886 8.09586C111.23 9.29053 111.902 10.9972 111.902 13.2159V18.5599C111.902 19.0079 111.977 19.3279 112.126 19.5199C112.297 19.7119 112.563 19.8292 112.926 19.8719V23.3599C112.542 23.4239 112.19 23.4772 111.87 23.5199C111.571 23.5625 111.315 23.5839 111.102 23.5839C110.249 23.5839 109.598 23.3919 109.15 23.0079C108.723 22.6239 108.457 22.1545 108.35 21.5999L108.254 20.7359C107.529 21.6745 106.622 22.3999 105.534 22.9119C104.446 23.4239 103.337 23.6799 102.206 23.6799C101.097 23.6799 100.094 23.4559 99.198 23.0079C98.3233 22.5385 97.63 21.9092 97.118 21.1199C96.6273 20.3092 96.382 19.4025 96.382 18.3999ZM106.814 19.2639C107.049 19.0079 107.241 18.7519 107.39 18.4959C107.539 18.2399 107.614 18.0052 107.614 17.7919V16.0959C107.102 15.8825 106.547 15.7225 105.95 15.6159C105.353 15.4879 104.787 15.4239 104.254 15.4239C103.145 15.4239 102.227 15.6692 101.502 16.1599C100.798 16.6292 100.446 17.2585 100.446 18.0479C100.446 18.4745 100.563 18.8799 100.798 19.2639C101.033 19.6479 101.374 19.9572 101.822 20.1919C102.27 20.4265 102.803 20.5439 103.422 20.5439C104.062 20.5439 104.691 20.4265 105.31 20.1919C105.929 19.9359 106.43 19.6265 106.814 19.2639ZM124.933 10.3039C123.632 10.3039 122.469 10.5599 121.445 11.0719C120.421 11.5625 119.685 12.2772 119.237 13.2159V23.3599H114.949V6.59186H118.885V10.1759C119.482 9.02386 120.24 8.1172 121.157 7.45586C122.074 6.79453 123.045 6.43186 124.069 6.36786C124.304 6.36786 124.485 6.36786 124.613 6.36786C124.741 6.36786 124.848 6.37853 124.933 6.39986V10.3039ZM133.921 23.6799C132.577 23.6799 131.361 23.4559 130.273 23.0079C129.185 22.5385 128.257 21.9092 127.489 21.1199C126.721 20.3092 126.124 19.3919 125.697 18.3679C125.292 17.3225 125.089 16.2239 125.089 15.0719C125.089 13.4719 125.441 12.0105 126.145 10.6879C126.871 9.3652 127.895 8.3092 129.217 7.51986C130.561 6.7092 132.14 6.30386 133.953 6.30386C135.788 6.30386 137.356 6.7092 138.657 7.51986C139.959 8.3092 140.951 9.3652 141.633 10.6879C142.337 11.9892 142.689 13.3972 142.689 14.9119C142.689 15.1679 142.679 15.4345 142.657 15.7119C142.636 15.9679 142.615 16.1812 142.593 16.3519H129.633C129.719 17.2052 129.964 17.9519 130.369 18.5919C130.796 19.2319 131.329 19.7225 131.969 20.0639C132.631 20.3839 133.335 20.5439 134.081 20.5439C134.935 20.5439 135.735 20.3412 136.481 19.9359C137.249 19.5092 137.772 18.9545 138.049 18.2719L141.729 19.2959C141.324 20.1492 140.737 20.9065 139.969 21.5679C139.223 22.2292 138.337 22.7519 137.313 23.1359C136.289 23.4985 135.159 23.6799 133.921 23.6799ZM129.537 13.6319H138.305C138.22 12.7785 137.975 12.0425 137.569 11.4239C137.185 10.7839 136.673 10.2932 136.033 9.95186C135.393 9.5892 134.679 9.40786 133.889 9.40786C133.121 9.40786 132.417 9.5892 131.777 9.95186C131.159 10.2932 130.647 10.7839 130.241 11.4239C129.857 12.0425 129.623 12.7785 129.537 13.6319Z"
+                    fill="#171717"></path>
+            </symbol>
+            <symbol fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1294 447" id="nudge-logo">
+                <path
+                    d="M1185.93 340.53C1162.63 340.53 1141.67 335.406 1123.04 325.157C1104.4 314.598 1089.65 300.157 1078.78 281.834C1068.22 263.511 1062.94 242.393 1062.94 218.48C1062.94 196.431 1067.76 176.399 1077.39 158.387C1087.32 140.064 1101.14 125.468 1118.85 114.598C1136.55 103.729 1157.04 98.2939 1180.34 98.2939C1203.94 98.2939 1224.12 103.573 1240.89 114.132C1257.98 124.381 1271.02 138.201 1280.02 155.592C1289.34 172.983 1294 192.238 1294 213.356V232.455H1106.73L1116.52 214.753C1115.58 229.66 1117.91 242.859 1123.5 254.35C1129.4 265.84 1137.63 274.847 1148.19 281.368C1158.75 287.89 1171.17 291.151 1185.46 291.151C1199.12 291.151 1211.39 288.201 1222.26 282.3C1233.13 276.399 1241.52 267.548 1247.42 255.747L1290.74 278.107C1280.49 298.294 1266.36 313.822 1248.35 324.691C1230.34 335.25 1209.53 340.53 1185.93 340.53ZM1119.31 199.381H1238.1C1237.17 189.132 1234.06 180.126 1228.78 172.362C1223.81 164.598 1217.14 158.542 1208.75 154.195C1200.37 149.847 1190.74 147.673 1179.87 147.673C1168.69 147.673 1158.75 150.002 1150.06 154.66C1141.67 159.008 1134.84 165.219 1129.56 173.294C1124.59 181.058 1121.17 189.753 1119.31 199.381Z"
+                    fill="currentColor"></path>
+                <path
+                    d="M910.225 446.276C884.449 446.276 861.623 440.686 841.747 429.506C821.872 418.636 806.654 402.798 796.095 381.99L842.679 356.835C848.58 367.705 857.12 376.711 868.3 383.854C879.48 390.997 893.145 394.568 909.294 394.568C923.89 394.568 936.623 391.307 947.493 384.785C958.362 378.264 966.747 368.947 972.648 356.835C978.859 345.034 981.965 330.903 981.965 314.444V273.45L994.542 265.531C994.542 277.021 991.281 288.357 984.76 299.537C978.238 310.717 968.455 320.034 955.412 327.487C942.679 334.63 926.84 338.202 907.896 338.202C886.468 338.202 866.903 333.077 849.201 322.829C831.809 312.27 817.834 298.139 807.275 280.438C797.027 262.425 791.903 242.084 791.903 219.413C791.903 197.363 797.337 177.332 808.207 159.32C819.076 140.997 833.673 126.556 851.996 115.997C870.629 105.127 891.592 99.6924 914.884 99.6924C938.486 99.6924 959.449 104.972 977.772 115.531C996.406 125.779 1011.16 140.065 1022.03 158.388C1032.9 176.4 1038.33 196.897 1038.33 219.879V313.512C1038.33 340.22 1032.74 363.512 1021.56 383.388C1010.38 403.264 995.163 418.636 975.909 429.506C956.654 440.686 934.76 446.276 910.225 446.276ZM913.952 285.096C926.685 285.096 938.02 282.146 947.958 276.245C958.207 270.344 966.281 262.425 972.182 252.487C978.393 242.239 981.499 230.903 981.499 218.481C981.499 205.748 978.393 194.568 972.182 184.941C966.281 175.003 958.207 167.084 947.958 161.183C938.02 155.282 926.685 152.332 913.952 152.332C901.84 152.332 890.66 155.282 880.412 161.183C870.163 167.084 862.089 175.003 856.188 184.941C850.288 194.568 847.337 205.748 847.337 218.481C847.337 230.903 850.288 242.239 856.188 252.487C862.089 262.425 870.163 270.344 880.412 276.245C890.66 282.146 901.84 285.096 913.952 285.096Z"
+                    fill="currentColor"></path>
+                <path
+                    d="M643.843 340.994C620.551 340.994 599.588 335.559 580.955 324.689C562.632 313.509 548.036 298.913 537.166 280.9C526.297 262.577 520.862 242.546 520.862 220.807C520.862 197.205 525.986 176.242 536.234 157.919C546.483 139.596 560.613 125.31 578.626 115.062C596.949 104.814 617.756 99.6894 641.048 99.6894C658.439 99.6894 674.588 103.727 689.495 111.801C704.402 119.565 716.359 130.124 725.365 143.478C734.371 156.832 738.874 171.273 738.874 186.801L710.924 177.95V0H767.29V220.807C767.29 243.478 761.855 263.975 750.986 282.298C740.116 300.31 725.365 314.596 706.731 325.155C688.408 335.714 667.446 340.994 643.843 340.994ZM643.843 287.888C656.887 287.888 668.377 284.938 678.315 279.037C688.564 272.826 696.483 264.596 702.073 254.348C707.973 244.099 710.924 232.764 710.924 220.341C710.924 207.919 707.973 196.584 702.073 186.335C696.483 176.087 688.564 167.857 678.315 161.646C668.377 155.435 656.887 152.329 643.843 152.329C631.11 152.329 619.62 155.435 609.371 161.646C599.433 167.857 591.514 176.087 585.613 186.335C579.713 196.584 576.762 207.919 576.762 220.341C576.762 232.764 579.713 244.099 585.613 254.348C591.514 264.596 599.433 272.826 609.371 279.037C619.62 284.938 631.11 287.888 643.843 287.888Z"
+                    fill="currentColor"></path>
+                <path
+                    d="M383.752 286.494C396.485 286.494 407.2 283.233 415.895 276.712C424.591 269.879 431.113 261.028 435.46 250.159C439.808 238.979 441.982 226.867 441.982 213.823V105.749H497.883V220.811C497.883 242.861 493.535 263.047 484.839 281.37C476.144 299.693 463.255 314.134 446.175 324.693C429.404 335.252 408.597 340.531 383.752 340.531C359.218 340.531 338.411 335.252 321.33 324.693C304.249 313.823 291.361 299.382 282.665 281.37C273.97 263.047 269.622 242.705 269.622 220.345V105.749H325.988V214.289C325.988 227.022 328.007 238.979 332.044 250.159C336.392 261.028 342.914 269.879 351.61 276.712C360.305 283.233 371.019 286.494 383.752 286.494Z"
+                    fill="currentColor"></path>
+                <path
+                    d="M116.925 153.73C103.261 153.73 91.9255 157.146 82.9193 163.978C73.913 170.5 67.236 179.195 62.8882 190.065C58.5404 200.935 56.3665 212.891 56.3665 225.935V334.941H6.10352e-05V219.879C6.10352e-05 197.518 4.34788 177.332 13.0435 159.32C22.0497 140.997 35.0932 126.556 52.1739 115.997C69.5652 105.127 91.1491 99.6924 116.925 99.6924C143.012 99.6924 164.751 105.127 182.143 115.997C199.534 126.556 212.578 140.997 221.273 159.32C230.279 177.332 234.783 197.363 234.783 219.413V334.941H178.882V226.4C178.882 213.357 176.553 201.4 171.894 190.531C167.547 179.351 160.714 170.5 151.397 163.978C142.391 157.146 130.901 153.73 116.925 153.73Z"
+                    fill="currentColor"></path>
+            </symbol>
+        </svg>
     </div>
-
-    <div class="tree-layer absolute top-[100px] left-[300px] w-[900px] will-change-transform">
-        <img src="assets/images/full-tree.webp" class="w-full block" />
-    </div>
-
-    <div class="tree-layer absolute top-[80px] left-[1000px] w-[900px] will-change-transform">
-        <img src="assets/images/full-tree.webp" class="w-full block" />
-    </div>
-
-    <div class="tree-layer absolute top-[100px] -right-[600px] w-[900px] will-change-transform">
-        <img src="assets/images/full-tree.webp" class="w-full block scale-x-[-1]" />
-    </div>
-
-</div>
-
-
-
-
-
-    </footer>
-
-
-    <script>
-        const yearSpan = document.getElementById('year');
-        if (yearSpan) {
-            yearSpan.textContent = new Date().getFullYear();
-        }
-    </script>
-
-
-
-
-
-
-
-
-    <svg width="0" height="0" class="hidden">
-        <symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="r-arrow">
-            <path fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
-        </symbol>
-        <symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" id="chart">
-            <path fill="black"
-                d="M224 200h-8V40a8 8 0 0 0-8-8h-56a8 8 0 0 0-8 8v40H96a8 8 0 0 0-8 8v40H48a8 8 0 0 0-8 8v64h-8a8 8 0 0 0 0 16h192a8 8 0 0 0 0-16M160 48h40v152h-40Zm-56 48h40v104h-40Zm-48 48h32v56H56Z">
-            </path>
-        </symbol>
-        <symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" id="chat">
-            <path fill="black"
-                d="M88 104a8 8 0 0 1 8-8h64a8 8 0 0 1 0 16H96a8 8 0 0 1-8-8m8 40h64a8 8 0 0 0 0-16H96a8 8 0 0 0 0 16m136-88v128a16 16 0 0 1-16 16h-60.43l-13.68 23.94a16 16 0 0 1-27.78 0L100.43 200H40a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h176a16 16 0 0 1 16 16m-16 0H40v128h65.07a8 8 0 0 1 7 4l16 28l16-28a8 8 0 0 1 7-4H216Z">
-            </path>
-        </symbol>
-        <symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" id="graph">
-            <path fill="black"
-                d="M200 152a31.84 31.84 0 0 0-19.53 6.68l-23.11-18A31.65 31.65 0 0 0 160 128c0-.74 0-1.48-.08-2.21l13.23-4.41A32 32 0 1 0 168 104c0 .74 0 1.48.08 2.21l-13.23 4.41A32 32 0 0 0 128 96a32.6 32.6 0 0 0-5.27.44L115.89 81A32 32 0 1 0 96 88a32.6 32.6 0 0 0 5.27-.44l6.84 15.4a31.92 31.92 0 0 0-8.57 39.64l-25.71 22.84a32.06 32.06 0 1 0 10.63 12l25.71-22.84a31.91 31.91 0 0 0 37.36-1.24l23.11 18A31.65 31.65 0 0 0 168 184a32 32 0 1 0 32-32m0-64a16 16 0 1 1-16 16a16 16 0 0 1 16-16M80 56a16 16 0 1 1 16 16a16 16 0 0 1-16-16M56 208a16 16 0 1 1 16-16a16 16 0 0 1-16 16m56-80a16 16 0 1 1 16 16a16 16 0 0 1-16-16m88 72a16 16 0 1 1 16-16a16 16 0 0 1-16 16">
-            </path>
-        </symbol>
-        <symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="l-arrow">
-            <path fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"></path>
-        </symbol>
-        <symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="plus">
-            <path fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                d="M12 4.5v15m7.5-7.5h-15"></path>
-        </symbol>
-        <symbol fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 143 24" id="kuducare">
-            <path
-                d="M1.90735e-05 23.3599V0.671862H4.41602V11.4559L13.952 0.639862H18.816L10.112 10.7199L19.36 23.3599H14.368L7.29602 13.5679L4.41602 16.5759V23.3599H1.90735e-05ZM19.339 17.0879V6.59186H23.627V16.1599C23.627 17.4399 23.8617 18.4105 24.331 19.0719C24.8004 19.7119 25.4937 20.0319 26.411 20.0319C26.9657 20.0319 27.5097 19.9252 28.043 19.7119C28.5977 19.4772 29.099 19.1359 29.547 18.6879C30.0164 18.2399 30.411 17.6745 30.731 16.9919V6.59186H35.019V18.5599C35.019 19.0079 35.0937 19.3279 35.243 19.5199C35.4137 19.7119 35.6804 19.8292 36.043 19.8719V23.3599C35.6164 23.4239 35.2537 23.4665 34.955 23.4879C34.6777 23.5305 34.4217 23.5519 34.187 23.5519C33.419 23.5519 32.7897 23.3812 32.299 23.0399C31.8297 22.6772 31.5524 22.1865 31.467 21.5679L31.371 20.2239C30.6244 21.3545 29.6644 22.2185 28.491 22.8159C27.3177 23.3919 26.027 23.6799 24.619 23.6799C22.891 23.6799 21.579 23.1252 20.683 22.0159C19.787 20.8852 19.339 19.2425 19.339 17.0879ZM37.2963 14.9759C37.2963 13.3545 37.6163 11.8932 38.2563 10.5919C38.8963 9.2692 39.7816 8.22386 40.9123 7.45586C42.0429 6.68786 43.3336 6.30386 44.7843 6.30386C46.0216 6.30386 47.1309 6.6132 48.1123 7.23186C49.1149 7.8292 49.8936 8.5972 50.4483 9.53586V-0.000137329H54.7363V18.5599C54.7363 19.0079 54.8109 19.3279 54.9603 19.5199C55.1096 19.7119 55.3656 19.8292 55.7283 19.8719V23.3599C54.9816 23.5092 54.3736 23.5839 53.9043 23.5839C53.1363 23.5839 52.4963 23.3919 51.9843 23.0079C51.4936 22.6239 51.2163 22.1225 51.1523 21.5039L51.0883 20.4479C50.4696 21.4932 49.6269 22.2932 48.5603 22.8479C47.5149 23.4025 46.4163 23.6799 45.2643 23.6799C44.1123 23.6799 43.0456 23.4559 42.0643 23.0079C41.1043 22.5599 40.2616 21.9412 39.5363 21.1519C38.8323 20.3625 38.2776 19.4452 37.8723 18.3999C37.4883 17.3332 37.2963 16.1919 37.2963 14.9759ZM50.4483 17.2159V13.2159C50.2349 12.5972 49.8936 12.0425 49.4243 11.5519C48.9549 11.0612 48.4323 10.6772 47.8563 10.3999C47.2803 10.1012 46.7043 9.95186 46.1283 9.95186C45.4669 9.95186 44.8696 10.0905 44.3363 10.3679C43.8029 10.6452 43.3336 11.0185 42.9283 11.4879C42.5443 11.9572 42.2456 12.5012 42.0323 13.1199C41.8403 13.7385 41.7443 14.3892 41.7443 15.0719C41.7443 15.7545 41.8509 16.4052 42.0643 17.0239C42.2989 17.6212 42.6296 18.1439 43.0563 18.5919C43.4829 19.0399 43.9736 19.3919 44.5283 19.6479C45.1043 19.9039 45.7229 20.0319 46.3843 20.0319C46.7896 20.0319 47.1949 19.9679 47.6003 19.8399C48.0269 19.6905 48.4216 19.4985 48.7843 19.2639C49.1683 19.0079 49.4989 18.7092 49.7763 18.3679C50.0749 18.0052 50.2989 17.6212 50.4483 17.2159ZM57.8253 17.0879V6.59186H62.1133V16.1599C62.1133 17.4399 62.3479 18.4105 62.8173 19.0719C63.2866 19.7119 63.9799 20.0319 64.8973 20.0319C65.4519 20.0319 65.9959 19.9252 66.5293 19.7119C67.0839 19.4772 67.5853 19.1359 68.0333 18.6879C68.5026 18.2399 68.8973 17.6745 69.2173 16.9919V6.59186H73.5053V18.5599C73.5053 19.0079 73.5799 19.3279 73.7293 19.5199C73.8999 19.7119 74.1666 19.8292 74.5293 19.8719V23.3599C74.1026 23.4239 73.7399 23.4665 73.4413 23.4879C73.1639 23.5305 72.9079 23.5519 72.6733 23.5519C71.9053 23.5519 71.2759 23.3812 70.7853 23.0399C70.3159 22.6772 70.0386 22.1865 69.9533 21.5679L69.8573 20.2239C69.1106 21.3545 68.1506 22.2185 66.9773 22.8159C65.8039 23.3919 64.5133 23.6799 63.1053 23.6799C61.3773 23.6799 60.0653 23.1252 59.1693 22.0159C58.2733 20.8852 57.8253 19.2425 57.8253 17.0879ZM75.5965 11.8399C75.5965 10.4532 75.8419 9.09853 76.3325 7.77586C76.8445 6.43186 77.5805 5.21586 78.5405 4.12786C79.5005 3.01853 80.6739 2.14386 82.0605 1.50386C83.4472 0.842529 85.0259 0.511862 86.7965 0.511862C88.8872 0.511862 90.6899 0.970529 92.2045 1.88786C93.7405 2.8052 94.8819 3.99986 95.6285 5.47186L92.2365 7.80786C91.8525 6.95453 91.3512 6.28253 90.7325 5.79186C90.1139 5.27986 89.4525 4.92786 88.7485 4.73586C88.0445 4.52253 87.3512 4.41586 86.6685 4.41586C85.5592 4.41586 84.5885 4.63986 83.7565 5.08786C82.9459 5.53586 82.2632 6.12253 81.7085 6.84786C81.1539 7.5732 80.7379 8.38386 80.4605 9.27986C80.2045 10.1759 80.0765 11.0719 80.0765 11.9679C80.0765 12.9705 80.2365 13.9412 80.5565 14.8799C80.8765 15.7972 81.3245 16.6185 81.9005 17.3439C82.4979 18.0479 83.2019 18.6132 84.0125 19.0399C84.8445 19.4452 85.7512 19.6479 86.7325 19.6479C87.4365 19.6479 88.1512 19.5305 88.8765 19.2959C89.6019 19.0612 90.2739 18.6879 90.8925 18.1759C91.5112 17.6639 91.9912 17.0025 92.3325 16.1919L95.9485 18.2719C95.5005 19.4025 94.7645 20.3625 93.7405 21.1519C92.7379 21.9412 91.6072 22.5385 90.3485 22.9439C89.0899 23.3492 87.8419 23.5519 86.6045 23.5519C84.9832 23.5519 83.5005 23.2212 82.1565 22.5599C80.8125 21.8772 79.6499 20.9812 78.6685 19.8719C77.7085 18.7412 76.9512 17.4825 76.3965 16.0959C75.8632 14.6879 75.5965 13.2692 75.5965 11.8399ZM96.382 18.3999C96.382 17.3119 96.6807 16.3625 97.278 15.5519C97.8967 14.7199 98.75 14.0799 99.838 13.6319C100.926 13.1839 102.174 12.9599 103.582 12.9599C104.286 12.9599 105.001 13.0132 105.726 13.1199C106.451 13.2265 107.081 13.3972 107.614 13.6319V12.7359C107.614 11.6692 107.294 10.8479 106.654 10.2719C106.035 9.69586 105.107 9.40786 103.87 9.40786C102.953 9.40786 102.078 9.56786 101.246 9.88786C100.414 10.2079 99.5393 10.6772 98.622 11.2959L97.246 8.47986C98.3553 7.75453 99.486 7.21053 100.638 6.84786C101.811 6.4852 103.038 6.30386 104.318 6.30386C106.707 6.30386 108.563 6.9012 109.886 8.09586C111.23 9.29053 111.902 10.9972 111.902 13.2159V18.5599C111.902 19.0079 111.977 19.3279 112.126 19.5199C112.297 19.7119 112.563 19.8292 112.926 19.8719V23.3599C112.542 23.4239 112.19 23.4772 111.87 23.5199C111.571 23.5625 111.315 23.5839 111.102 23.5839C110.249 23.5839 109.598 23.3919 109.15 23.0079C108.723 22.6239 108.457 22.1545 108.35 21.5999L108.254 20.7359C107.529 21.6745 106.622 22.3999 105.534 22.9119C104.446 23.4239 103.337 23.6799 102.206 23.6799C101.097 23.6799 100.094 23.4559 99.198 23.0079C98.3233 22.5385 97.63 21.9092 97.118 21.1199C96.6273 20.3092 96.382 19.4025 96.382 18.3999ZM106.814 19.2639C107.049 19.0079 107.241 18.7519 107.39 18.4959C107.539 18.2399 107.614 18.0052 107.614 17.7919V16.0959C107.102 15.8825 106.547 15.7225 105.95 15.6159C105.353 15.4879 104.787 15.4239 104.254 15.4239C103.145 15.4239 102.227 15.6692 101.502 16.1599C100.798 16.6292 100.446 17.2585 100.446 18.0479C100.446 18.4745 100.563 18.8799 100.798 19.2639C101.033 19.6479 101.374 19.9572 101.822 20.1919C102.27 20.4265 102.803 20.5439 103.422 20.5439C104.062 20.5439 104.691 20.4265 105.31 20.1919C105.929 19.9359 106.43 19.6265 106.814 19.2639ZM124.933 10.3039C123.632 10.3039 122.469 10.5599 121.445 11.0719C120.421 11.5625 119.685 12.2772 119.237 13.2159V23.3599H114.949V6.59186H118.885V10.1759C119.482 9.02386 120.24 8.1172 121.157 7.45586C122.074 6.79453 123.045 6.43186 124.069 6.36786C124.304 6.36786 124.485 6.36786 124.613 6.36786C124.741 6.36786 124.848 6.37853 124.933 6.39986V10.3039ZM133.921 23.6799C132.577 23.6799 131.361 23.4559 130.273 23.0079C129.185 22.5385 128.257 21.9092 127.489 21.1199C126.721 20.3092 126.124 19.3919 125.697 18.3679C125.292 17.3225 125.089 16.2239 125.089 15.0719C125.089 13.4719 125.441 12.0105 126.145 10.6879C126.871 9.3652 127.895 8.3092 129.217 7.51986C130.561 6.7092 132.14 6.30386 133.953 6.30386C135.788 6.30386 137.356 6.7092 138.657 7.51986C139.959 8.3092 140.951 9.3652 141.633 10.6879C142.337 11.9892 142.689 13.3972 142.689 14.9119C142.689 15.1679 142.679 15.4345 142.657 15.7119C142.636 15.9679 142.615 16.1812 142.593 16.3519H129.633C129.719 17.2052 129.964 17.9519 130.369 18.5919C130.796 19.2319 131.329 19.7225 131.969 20.0639C132.631 20.3839 133.335 20.5439 134.081 20.5439C134.935 20.5439 135.735 20.3412 136.481 19.9359C137.249 19.5092 137.772 18.9545 138.049 18.2719L141.729 19.2959C141.324 20.1492 140.737 20.9065 139.969 21.5679C139.223 22.2292 138.337 22.7519 137.313 23.1359C136.289 23.4985 135.159 23.6799 133.921 23.6799ZM129.537 13.6319H138.305C138.22 12.7785 137.975 12.0425 137.569 11.4239C137.185 10.7839 136.673 10.2932 136.033 9.95186C135.393 9.5892 134.679 9.40786 133.889 9.40786C133.121 9.40786 132.417 9.5892 131.777 9.95186C131.159 10.2932 130.647 10.7839 130.241 11.4239C129.857 12.0425 129.623 12.7785 129.537 13.6319Z"
-                fill="#171717"></path>
-        </symbol>
-        <symbol fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1294 447" id="nudge-logo">
-            <path
-                d="M1185.93 340.53C1162.63 340.53 1141.67 335.406 1123.04 325.157C1104.4 314.598 1089.65 300.157 1078.78 281.834C1068.22 263.511 1062.94 242.393 1062.94 218.48C1062.94 196.431 1067.76 176.399 1077.39 158.387C1087.32 140.064 1101.14 125.468 1118.85 114.598C1136.55 103.729 1157.04 98.2939 1180.34 98.2939C1203.94 98.2939 1224.12 103.573 1240.89 114.132C1257.98 124.381 1271.02 138.201 1280.02 155.592C1289.34 172.983 1294 192.238 1294 213.356V232.455H1106.73L1116.52 214.753C1115.58 229.66 1117.91 242.859 1123.5 254.35C1129.4 265.84 1137.63 274.847 1148.19 281.368C1158.75 287.89 1171.17 291.151 1185.46 291.151C1199.12 291.151 1211.39 288.201 1222.26 282.3C1233.13 276.399 1241.52 267.548 1247.42 255.747L1290.74 278.107C1280.49 298.294 1266.36 313.822 1248.35 324.691C1230.34 335.25 1209.53 340.53 1185.93 340.53ZM1119.31 199.381H1238.1C1237.17 189.132 1234.06 180.126 1228.78 172.362C1223.81 164.598 1217.14 158.542 1208.75 154.195C1200.37 149.847 1190.74 147.673 1179.87 147.673C1168.69 147.673 1158.75 150.002 1150.06 154.66C1141.67 159.008 1134.84 165.219 1129.56 173.294C1124.59 181.058 1121.17 189.753 1119.31 199.381Z"
-                fill="currentColor"></path>
-            <path
-                d="M910.225 446.276C884.449 446.276 861.623 440.686 841.747 429.506C821.872 418.636 806.654 402.798 796.095 381.99L842.679 356.835C848.58 367.705 857.12 376.711 868.3 383.854C879.48 390.997 893.145 394.568 909.294 394.568C923.89 394.568 936.623 391.307 947.493 384.785C958.362 378.264 966.747 368.947 972.648 356.835C978.859 345.034 981.965 330.903 981.965 314.444V273.45L994.542 265.531C994.542 277.021 991.281 288.357 984.76 299.537C978.238 310.717 968.455 320.034 955.412 327.487C942.679 334.63 926.84 338.202 907.896 338.202C886.468 338.202 866.903 333.077 849.201 322.829C831.809 312.27 817.834 298.139 807.275 280.438C797.027 262.425 791.903 242.084 791.903 219.413C791.903 197.363 797.337 177.332 808.207 159.32C819.076 140.997 833.673 126.556 851.996 115.997C870.629 105.127 891.592 99.6924 914.884 99.6924C938.486 99.6924 959.449 104.972 977.772 115.531C996.406 125.779 1011.16 140.065 1022.03 158.388C1032.9 176.4 1038.33 196.897 1038.33 219.879V313.512C1038.33 340.22 1032.74 363.512 1021.56 383.388C1010.38 403.264 995.163 418.636 975.909 429.506C956.654 440.686 934.76 446.276 910.225 446.276ZM913.952 285.096C926.685 285.096 938.02 282.146 947.958 276.245C958.207 270.344 966.281 262.425 972.182 252.487C978.393 242.239 981.499 230.903 981.499 218.481C981.499 205.748 978.393 194.568 972.182 184.941C966.281 175.003 958.207 167.084 947.958 161.183C938.02 155.282 926.685 152.332 913.952 152.332C901.84 152.332 890.66 155.282 880.412 161.183C870.163 167.084 862.089 175.003 856.188 184.941C850.288 194.568 847.337 205.748 847.337 218.481C847.337 230.903 850.288 242.239 856.188 252.487C862.089 262.425 870.163 270.344 880.412 276.245C890.66 282.146 901.84 285.096 913.952 285.096Z"
-                fill="currentColor"></path>
-            <path
-                d="M643.843 340.994C620.551 340.994 599.588 335.559 580.955 324.689C562.632 313.509 548.036 298.913 537.166 280.9C526.297 262.577 520.862 242.546 520.862 220.807C520.862 197.205 525.986 176.242 536.234 157.919C546.483 139.596 560.613 125.31 578.626 115.062C596.949 104.814 617.756 99.6894 641.048 99.6894C658.439 99.6894 674.588 103.727 689.495 111.801C704.402 119.565 716.359 130.124 725.365 143.478C734.371 156.832 738.874 171.273 738.874 186.801L710.924 177.95V0H767.29V220.807C767.29 243.478 761.855 263.975 750.986 282.298C740.116 300.31 725.365 314.596 706.731 325.155C688.408 335.714 667.446 340.994 643.843 340.994ZM643.843 287.888C656.887 287.888 668.377 284.938 678.315 279.037C688.564 272.826 696.483 264.596 702.073 254.348C707.973 244.099 710.924 232.764 710.924 220.341C710.924 207.919 707.973 196.584 702.073 186.335C696.483 176.087 688.564 167.857 678.315 161.646C668.377 155.435 656.887 152.329 643.843 152.329C631.11 152.329 619.62 155.435 609.371 161.646C599.433 167.857 591.514 176.087 585.613 186.335C579.713 196.584 576.762 207.919 576.762 220.341C576.762 232.764 579.713 244.099 585.613 254.348C591.514 264.596 599.433 272.826 609.371 279.037C619.62 284.938 631.11 287.888 643.843 287.888Z"
-                fill="currentColor"></path>
-            <path
-                d="M383.752 286.494C396.485 286.494 407.2 283.233 415.895 276.712C424.591 269.879 431.113 261.028 435.46 250.159C439.808 238.979 441.982 226.867 441.982 213.823V105.749H497.883V220.811C497.883 242.861 493.535 263.047 484.839 281.37C476.144 299.693 463.255 314.134 446.175 324.693C429.404 335.252 408.597 340.531 383.752 340.531C359.218 340.531 338.411 335.252 321.33 324.693C304.249 313.823 291.361 299.382 282.665 281.37C273.97 263.047 269.622 242.705 269.622 220.345V105.749H325.988V214.289C325.988 227.022 328.007 238.979 332.044 250.159C336.392 261.028 342.914 269.879 351.61 276.712C360.305 283.233 371.019 286.494 383.752 286.494Z"
-                fill="currentColor"></path>
-            <path
-                d="M116.925 153.73C103.261 153.73 91.9255 157.146 82.9193 163.978C73.913 170.5 67.236 179.195 62.8882 190.065C58.5404 200.935 56.3665 212.891 56.3665 225.935V334.941H6.10352e-05V219.879C6.10352e-05 197.518 4.34788 177.332 13.0435 159.32C22.0497 140.997 35.0932 126.556 52.1739 115.997C69.5652 105.127 91.1491 99.6924 116.925 99.6924C143.012 99.6924 164.751 105.127 182.143 115.997C199.534 126.556 212.578 140.997 221.273 159.32C230.279 177.332 234.783 197.363 234.783 219.413V334.941H178.882V226.4C178.882 213.357 176.553 201.4 171.894 190.531C167.547 179.351 160.714 170.5 151.397 163.978C142.391 157.146 130.901 153.73 116.925 153.73Z"
-                fill="currentColor"></path>
-        </symbol>
-    </svg>
 
 
     <script type="text/javascript" src="assets/js/jquery-1.11.0.min.js"></script>
     <script type="text/javascript" src="assets/slick/slick.min.js"></script>
 
+
+
+
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
     <script>
+        const { createApp, nextTick } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    content: {
+                        "nav": {
+                            "items": [
+                                { "name": "Use Cases", "href": "#" },
+                                { "name": "Platform", "href": "#" },
+                                { "name": "Partners", "href": "#" },
+                                { "name": "Contact", "href": "#" }
+                            ]
+                        },
+                        "hero": {
+                            "title": "Change begins with Nudge",
+                            "description": "Increase patient adherence and improve outcomes with behavior-based Nudges.",
+                            "cta": {
+                                "text": "Get Started",
+                                "href": "#"
+                            },
+                            "video": {
+                                "src": "assets/videos/final.mp4"
+                            }
+                        },
+                        "behaviorChangeSection": {
+                            "intro": {
+                                "heading": "Behavior change, done differently.",
+                                "description": "Grounded in behavioral science. Built to create lasting change."
+                            },
+                            "highlights": [
+                                {
+                                    "heading": "Personalized Nudges",
+                                    "description": "Personalized micro-interactions based on behavior, timing, and context.",
+                                    "icon": "#chat"
+                                },
+                                {
+                                    "heading": "Adaptive support at scale",
+                                    "description": "Automated journeys that adjust using clinical logic and pathways.",
+                                    "icon": "#graph"
+                                },
+                                {
+                                    "heading": "Insights that drive care forward",
+                                    "description": "Track engagement and identify early intervention signals.",
+                                    "icon": "#chart"
+                                }
+                            ]
+                        },
+                        "howItWorks": {
+                            "intro": {
+                                "heading": "How Nudge works",
+                                "description": "Technology designed to strengthen engagement and adherence."
+                            },
+                            "features": [
+                                {
+                                    "tag": "Nudges",
+                                    "heading": "Support tailored to each individual",
+                                    "description": "Nudge delivers personalized micro-interventions based on behavior, timing, and context. Each message feels relevant and actionable, helping patients stay engaged between visits.",
+                                    "image": "assets/images/image-1.avif"
+                                },
+                                {
+                                    "tag": "Workflows",
+                                    "heading": "Automate journeys with precision",
+                                    "description": "Create structured care journeys using delays, schedules, and branching logic. Workflows adapt to user behavior and deliver nudges at the right moment, keeping people on track without manual follow-up.",
+                                    "image": "assets/images/image-2.avif"
+                                },
+                                {
+                                    "tag": "Insights",
+                                    "heading": "Spot patterns before issues escalate",
+                                    "description": "Built-in analytics track engagement and behavior across programs. AI surfaces early signals so care teams can act before problems grow.",
+                                    "image": "assets/images/image-3.avif"
+                                },
+                                {
+                                    "tag": "Rewards",
+                                    "heading": "Reinforce progress with feedback and check-ins",
+                                    "description": "Keep users engaged with streaks, rewards, and supportive feedback. Enable human or AI-powered check-ins when extra guidance is needed.",
+                                    "image": "assets/images/image-4.avif"
+                                },
+                                {
+                                    "tag": "User Portal",
+                                    "heading": "A simple experience for patients and caregivers",
+                                    "description": "Users access Nudges through SMS, email, or secure links. No apps or logins are required. The portal is intuitive, branded, and designed to reduce friction.",
+                                    "image": "assets/images/image-5.avif"
+                                }
+                            ]
+                        },
+                        "useCasesSection": {
+                            "heading": "Use cases",
+                            "description": "Real-world examples of how Nudge drives engagement, adherence, and follow-through across healthcare.",
+                            "cta": {
+                                "text": "See All",
+                                "href": "#"
+                            },
+                            "items": [
+                                {
+                                    "image": "assets/images/usecase-1.avif",
+                                    "title": "Reinforcing therapy goals between sessions",
+                                    "description": "Personalized daily nudges help patients practice coping skills, reflect on mood, and stay connected to care between therapy appointments."
+                                },
+                                {
+                                    "image": "assets/images/usecase-2.avif",
+                                    "title": "Reinforcing therapy goals between sessions",
+                                    "description": "Personalized daily nudges help patients practice coping skills, reflect on mood, and stay connected to care between therapy appointments."
+                                },
+                                {
+                                    "image": "assets/images/usecase-3.avif",
+                                    "title": "Reinforcing therapy goals between sessions",
+                                    "description": "Personalized daily nudges help patients practice coping skills, reflect on mood, and stay connected to care between therapy appointments."
+                                },
+                                {
+                                    "image": "assets/images/usecase-4.avif",
+                                    "title": "Reinforcing therapy goals between sessions",
+                                    "description": "Personalized daily nudges help patients practice coping skills, reflect on mood, and stay connected to care between therapy appointments."
+                                },
+                                {
+                                    "image": "assets/images/usecase-5.avif",
+                                    "title": "Reinforcing therapy goals between sessions",
+                                    "description": "Personalized daily nudges help patients practice coping skills, reflect on mood, and stay connected to care between therapy appointments."
+                                },
+                                {
+                                    "image": "assets/images/usecase-6.avif",
+                                    "title": "Reinforcing therapy goals between sessions",
+                                    "description": "Personalized daily nudges help patients practice coping skills, reflect on mood, and stay connected to care between therapy appointments."
+                                }
+                            ]
+                        }
+                    },
+                    isLoading: true,
+                    error: null
+                };
+            },
+            mounted() {
+                nextTick(() => {
+                    const $slider = $('.usecase-slider > div');
+                    if ($slider.length) {
+                        $slider.slick({
+                            slidesToShow: 3,
+                            slidesToScroll: 1,
+                            infinite: false,   // Important (no looping)
+                            arrows: true,
+                            dots: false,
+                            variableWidth: false,
+                            appendArrows: $('.slick-arrow'),
+                            prevArrow: '<button type="button" class="slick-prev !w-10 !h-10 rounded-full !bg-[#f3f2eb] !transform-none !static before:!content-none"><svg class="w-5 h-5 mx-auto"><use href="#l-arrow"></use></svg></button>',
+                            nextArrow: '<button type="button" class="slick-next !w-10 !h-10 rounded-full !bg-[#f3f2eb] !transform-none !static before:!content-none"><svg class="w-5 h-5 mx-auto"><use href="#r-arrow"></use></svg></button>',
+                            responsive: [
+                                {
+                                    breakpoint: 1024,
+                                    settings: {
+                                        slidesToShow: 2
+                                    }
+                                },
+                                {
+                                    breakpoint: 768,
+                                    settings: {
+                                        slidesToShow: 1
+                                    }
+                                }
+                            ]
+                        });
+                    }
+                });
+            }
+        }).mount('#app');
+
+
+
+        const treeLayers = document.querySelectorAll('.tree-layer');
+        const maxTranslateY = 300; // maximum upward movement in px
+
+        // Assign random transition delay to each tree layer for staggered animation
+        treeLayers.forEach((tree) => {
+            const randomDelay = Math.random() * 0.5; // 0-0.5s random delay
+            tree.style.transitionDelay = `${randomDelay}s`;
+        });
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+            // How far from bottom (0 at bottom)
+            const distanceFromBottom = docHeight - scrollTop;
+
+            // Convert to negative translateY
+            let translateY = -distanceFromBottom;
+
+            // Limit movement
+            if (translateY < -maxTranslateY) {
+                translateY = -maxTranslateY;
+            }
+
+            treeLayers.forEach(tree => {
+                tree.style.position = 'absolute';
+                tree.style.bottom = '0';
+                tree.style.transform = `translateY(${translateY}px)`;
+            });
+        });
+
+
+        let lastScroll = 0;
+        const header = document.getElementById('header');
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.scrollY;
+
+            if (currentScroll > lastScroll && currentScroll > 50) {
+                header.style.transform = 'translateY(-120%)';
+            } else {
+                header.style.transform = 'translateY(0)';
+            }
+
+            lastScroll = currentScroll;
+        });
+
+
+
         $(function () {
 
             $('.slider-wrapper-nav').each(function (index) {

@@ -1,0 +1,122 @@
+{
+  "nav": {
+    "items": [
+      { "name": "Use Cases", "href": "#" },
+      { "name": "Platform", "href": "#" },
+      { "name": "Partners", "href": "#" },
+      { "name": "Contact", "href": "#" }
+    ]
+  },
+  "hero": {
+    "title": "Change begins with Nudge",
+    "description": "Increase patient adherence and improve outcomes with behavior-based Nudges.",
+    "cta": {
+      "text": "Get Started",
+      "href": "#"
+    },
+    "video": {
+      "src": "assets/videos/final.mp4"
+    }
+  },
+  "behaviorChangeSection": {
+    "intro": {
+      "heading": "Behavior change, done differently.",
+      "description": "Grounded in behavioral science. Built to create lasting change."
+    },
+    "highlights": [
+      {
+        "heading": "Personalized Nudges",
+        "description": "Personalized micro-interactions based on behavior, timing, and context.",
+        "icon": "#chat"
+      },
+      {
+        "heading": "Adaptive support at scale",
+        "description": "Automated journeys that adjust using clinical logic and pathways.",
+        "icon": "#graph"
+      },
+      {
+        "heading": "Insights that drive care forward",
+        "description": "Track engagement and identify early intervention signals.",
+        "icon": "#chart"
+      }
+    ]
+  },
+  "howItWorks": {
+    "intro": {
+      "heading": "How Nudge works",
+      "description": "Technology designed to strengthen engagement and adherence."
+    },
+    "features": [
+      {
+        "tag": "Nudges",
+        "heading": "Support tailored to each individual",
+        "description": "Nudge delivers personalized micro-interventions based on behavior, timing, and context. Each message feels relevant and actionable, helping patients stay engaged between visits.",
+        "image": "assets/images/image-1.avif"
+      },
+      {
+        "tag": "Workflows",
+        "heading": "Automate journeys with precision",
+        "description": "Create structured care journeys using delays, schedules, and branching logic. Workflows adapt to user behavior and deliver nudges at the right moment, keeping people on track without manual follow-up.",
+        "image": "assets/images/image-2.avif"
+      },
+      {
+        "tag": "Insights",
+        "heading": "Spot patterns before issues escalate",
+        "description": "Built-in analytics track engagement and behavior across programs. AI surfaces early signals so care teams can act before problems grow.",
+        "image": "assets/images/image-3.avif"
+      },
+      {
+        "tag": "Rewards",
+        "heading": "Reinforce progress with feedback and check-ins",
+        "description": "Keep users engaged with streaks, rewards, and supportive feedback. Enable human or AI-powered check-ins when extra guidance is needed.",
+        "image": "assets/images/image-4.avif"
+      },
+      {
+        "tag": "User Portal",
+        "heading": "A simple experience for patients and caregivers",
+        "description": "Users access Nudges through SMS, email, or secure links. No apps or logins are required. The portal is intuitive, branded, and designed to reduce friction.",
+        "image": "assets/images/image-5.avif"
+      }
+    ]
+  },
+  "useCasesSection": {
+    "heading": "Use cases",
+    "description": "Real-world examples of how Nudge drives engagement, adherence, and follow-through across healthcare.",
+    "cta": {
+      "text": "See All",
+      "href": "#"
+    },
+    "items": [
+      {
+        "image": "assets/images/usecase-1.avif",
+        "title": "Reinforcing therapy goals between sessions",
+        "description": "Personalized daily nudges help patients practice coping skills, reflect on mood, and stay connected to care between therapy appointments."
+      },
+      {
+        "image": "assets/images/usecase-2.avif",
+        "title": "Reinforcing therapy goals between sessions",
+        "description": "Personalized daily nudges help patients practice coping skills, reflect on mood, and stay connected to care between therapy appointments."
+      },
+      {
+        "image": "assets/images/usecase-3.avif",
+        "title": "Reinforcing therapy goals between sessions",
+        "description": "Personalized daily nudges help patients practice coping skills, reflect on mood, and stay connected to care between therapy appointments."
+      },
+      {
+        "image": "assets/images/usecase-4.avif",
+        "title": "Reinforcing therapy goals between sessions",
+        "description": "Personalized daily nudges help patients practice coping skills, reflect on mood, and stay connected to care between therapy appointments."
+      },
+      {
+        "image": "assets/images/usecase-5.avif",
+        "title": "Reinforcing therapy goals between sessions",
+        "description": "Personalized daily nudges help patients practice coping skills, reflect on mood, and stay connected to care between therapy appointments."
+      },
+      {
+        "image": "assets/images/usecase-6.avif",
+        "title": "Reinforcing therapy goals between sessions",
+        "description": "Personalized daily nudges help patients practice coping skills, reflect on mood, and stay connected to care between therapy appointments."
+      }
+    ]
+  }
+}
